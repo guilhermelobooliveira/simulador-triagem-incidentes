@@ -1,5 +1,9 @@
 # Pulse — Simulador educativo de triagem de incidentes
 
+[**Acessar demonstração online**](https://pages.toqi.life/p/b7bs6abuhiq5r3bov6gcuublyi)
+
+A demonstração é educativa e não se conecta a sistemas reais. Use apenas dados fictícios.
+
 Aplicação de portfólio em português para exercitar a triagem inicial de incidentes de TI. Funciona localmente no navegador, sem dependências, servidor, conta ou integração externa.
 
 ## Como executar
