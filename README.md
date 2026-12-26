@@ -46,7 +46,7 @@ A matriz é configurável célula a célula na interface, mas não salva prefer�
 ## Arquivos
 
 - `index.html` — estrutura semântica e interface.
-- `styles.css` — identidade visual responsiva e acessível.
+- `estilo-*.css` — identidade visual responsiva, dividida em partes.
 - `app.js` — interações, validação da interface e renderização segura.
 - `core.js` — matriz, validações, cálculo e orientação genérica, também testáveis via Node.js.
 - `test/core.test.js` — testes automatizados sem bibliotecas de terceiros.
