@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Simulador educativo offline para praticar triagem e priorização de incidentes de TI.">
+  <title>Pulse • Triagem de incidentes</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Pulse, início">
+        <span class="brand-mark" aria-hidden="true">P</span><span>pulse<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">CENTRAL DE SERVIÇOS</div>
+      <nav class="nav-list">
+        <a class="nav-item active" href="#triagem"><span class="nav-icon">◈</span>Triagem de incidente</a>
+        <a class="nav-item" href="#matriz"><span class="nav-icon">▦</span>Matriz de prioridade</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-badge"><span class="status-dot"></span>Modo local <span class="tiny-lock">◉</span></div>
+        <p>Ambiente demonstrativo<br>Dados não são salvos.</p>
+      </div>
+    </aside>
+
+    <main id="inicio" class="main-content">
+      <header class="topbar">
+        <div class="crumbs">Central de serviços <span>/</span> <strong>Triagem</strong></div>
+        <div class="topbar-right"><span class="demo-pill">SIMULAÇÃO EDUCATIVA</span><span class="avatar" aria-label="Perfil demonstrativo">GL</span></div>
+      </header>
+
+      <section class="page-heading" id="triagem">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> OPERAÇÕES DE TI <span class="eyebrow-line"></span></div>
+          <h1>Triagem de incidentes</h1>
+          <p class="subtitle">Organize as informações, avalie impacto e urgência e obtenha uma prioridade sugerida.</p>
+        </div>
+        <div class="heading-side"><span class="sparkle">✳</span><div><strong>Simples. Consistente.</strong><small>Uma decisão de cada vez.</small></div></div>
+      </section>
+
+      <div class="notice" role="note">
+        <span class="notice-icon">i</span>
+        <p><strong>Exercício demonstrativo.</strong> A matriz abaixo é um exemplo configurável, não representa uma política real de empresa nem substitui processos, acordos de serviço ou avaliação humana. Não inclua informações pessoais, credenciais ou dados confidenciais.</p>
+      </div>
+
+      <div class="content-grid">
+        <section class="card form-card" aria-labelledby="form-title">
+          <div class="card-heading">
+            <div class="step-icon">01</div>
+            <div><span class="section-kicker">NOVO REGISTRO</span><h2 id="form-title">Descreva o cenário</h2></div>
+            <span class="required-note">* Obrigatório</span>
+          </div>
+          <form id="incident-form" novalidate>
+            <div class="field">
+              <label for="title">Resumo do incidente <span>*</span></label>
+              <input id="title" name="title" type="text" maxlength="100" placeholder="Ex.: lentidão no acesso ao portal interno" autocomplete="off" required>
+              <div class="field-meta"><span>Um resumo claro e curto.</span><span id="title-count">0 / 100</span></div>
+            </div>
+            <div class="field">
+              <label for="description">O que foi observado? <span>*</span></label>
+              <textarea id="description" name="description" maxlength="500" rows="3" placeholder="Descreva o sintoma percebido, sem incluir dados sensíveis." required></textarea>
+              <div class="field-meta"><span>Registre sintomas, não credenciais ou dados pessoais.</span><span id="description-count">0 / 500</span></div>
+            </div>
+            <div class="field">
+              <label for="scope">Abrangência percebida <span>*</span></label>
+              <select id="scope" name="scope" required>
+                <option value="" selected disabled>Selecione a abrangência</option>
+                <option value="um">Uma pessoa ou serviço</option>
+                <option value="varios">Mais de um grupo ou serviço</option>
+                <option value="amplo">Grande parte da operação</option>
+              </select>
+              <span class="field-hint">Use o que já foi observado; confirme o alcance com a equipe responsável.</span>
+            </div>
+
+            <div class="section-divider"></div>
+            <div class="card-heading compact-heading">
+              <div class="step-icon step-icon-blue">02</div>
+              <div><span class="section-kicker">AVALIAÇÃO INICIAL</span><h2>Impacto e urgência</h2></div>
+            </div>
+            <div class="rating-grid">
+              <fieldset class="rating-field">
+                <legend>Impacto <span>*</span><small>Qual é o efeito percebido?</small></legend>
+                <label class="radio-row"><input type="radio" name="impact" value="critico"><span class="radio-mark"></span><span><b>Crítico</b><small>Serviço essencial indisponível ou efeito muito amplo</small></span><span class="level-tag tag-red">01</span></label>
+                <label class="radio-row"><input type="radio" name="impact" value="alto"><span class="radio-mark"></span><span><b>Alto</b><small>Função importante bastante prejudicada</small></span><span class="level-tag tag-orange">02</span></label>
+                <label class="radio-row"><input type="radio" name="impact" value="medio"><span class="radio-mark"></span><span><b>Moderado</b><small>Impacto localizado, com alternativa possível</small></span><span class="level-tag tag-yellow">03</span></label>
+                <label class="radio-row"><input type="radio" name="impact" value="baixo"><span class="radio-mark"></span><span><b>Baixo</b><small>Efeito limitado ou predominantemente informativo</small></span><span class="level-tag tag-green">04</span></label>
+              </fieldset>
+              <fieldset class="rating-field">
+                <legend>Urgência <span>*</span><small>Com que rapidez precisa de atenção?</small></legend>
+                <label class="radio-row"><input type="radio" name="urgency" value="imediata"><span class="radio-mark"></span><span><b>Imediata</b><small>Risco de agravamento ou impacto contínuo</small></span><span class="level-tag tag-red">01</span></label>
+                <label class="radio-row"><input type="radio" name="urgency" value="alta"><span class="radio-mark"></span><span><b>Alta</b><small>O efeito pode piorar no curto prazo</small></span><span class="level-tag tag-orange">02</span></label>
+                <label class="radio-row"><input type="radio" name="urgency" value="normal"><span class="radio-mark"></span><span><b>Normal</b><small>Atendimento pode seguir a fila definida</small></span><span class="level-tag tag-yellow">03</span></label>
+                <label class="radio-row"><input type="radio" name="urgency" value="baixa"><span class="radio-mark"></span><span><b>Baixa</b><small>Sem sinal de agravamento imediato</small></span><span class="level-tag tag-green">04</span></label>
+              </fieldset>
+            </div>
+            <div id="form-errors" class="form-errors" role="alert" aria-live="polite" hidden></div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit"><span>Calcular prioridade</span><span aria-hidden="true">→</span></button>
+              <button class="button button-quiet" type="reset" id="reset-button">Limpar formulário</button>
+              <span class="local-note"><span class="mini-lock">◉</span> Processado neste navegador</span>
+            </div>
+          </form>
+        </section>
+
+        <aside class="result-column" aria-label="Resultado da triagem">
+          <section class="result-card" id="result-card" aria-live="polite" aria-atomic="true">
+            <div class="result-topline"><span class="result-dot"></span> RESULTADO DA TRIAGEM <span class="result-label">RASCUNHO</span></div>
+            <div id="empty-result" class="empty-result">
+              <div class="empty-illustration" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="empty-core">✳</span><span class="float-card float-one">?</span><span class="float-card float-two">↗</span></div>
+              <h2>Aguardando avaliação</h2>
+              <p>Preencha os campos e classifique impacto e urgência para ver uma sugestão.</p>
+              <div class="empty-rule"></div>
+              <div class="empty-hint"><span>↳</span><span>Comece por registrar o sintoma observado.</span></div>
+            </div>
+            <div id="filled-result" class="filled-result" hidden>
+              <div class="priority-display"><span class="priority-caption">PRIORIDADE SUGERIDA</span><div class="priority-number" id="priority-value">P3</div><div class="priority-name" id="priority-name">Média</div></div>
+              <div class="result-stats"><div><span>Impacto</span><strong id="result-impact">—</strong></div><div><span>Urgência</span><strong id="result-urgency">—</strong></div><div><span>Abrangência</span><strong id="result-scope">—</strong></div></div>
+              <div class="suggestion-box"><div class="suggestion-title"><span>✳</span> ORIENTAÇÃO GERAL</div><p id="guidance-text"></p></div>
+              <div class="checklist"><div class="checklist-title">CHECKLIST DE TRIAGEM <span>3 ITENS</span></div>
+                <label><input type="checkbox"><span class="custom-check"></span>Confirmar abrangência e serviço afetado</label>
+                <label><input type="checkbox"><span class="custom-check"></span>Registrar horário e evidências sem dados sensíveis</label>
+                <label><input type="checkbox"><span class="custom-check"></span>Reavaliar classificação se o cenário mudar</label>
+              </div>
+              <div class="result-footnote">A prioridade é calculada pela matriz ilustrativa. A equipe responsável deve validar a classificação.</div>
+            </div>
+          </section>
+          <section class="tip-card"><span class="tip-icon">✦</span><div><strong>Boas triagens começam com fatos</strong><p>Separe o sintoma observado de hipóteses sobre a causa. Evite inferir causa-raiz sem evidências.</p></div></section>
+        </aside>
+      </div>
+
+      <section class="card matrix-card" id="matriz" aria-labelledby="matrix-title">
+        <div class="matrix-header">
+          <div class="card-heading matrix-heading"><div class="step-icon step-icon-violet">03</div><div><span class="section-kicker">REGRAS DE CLASSIFICAÇÃO</span><h2 id="matrix-title">Matriz de prioridade</h2></div></div>
+          <button class="text-button" id="reset-matrix" type="button">Restaurar exemplo <span>↺</span></button>
+        </div>
+        <p class="matrix-intro">Cruze o impacto com a urgência. Você pode ajustar cada célula para demonstrar diferentes regras. As alterações ficam apenas nesta sessão.</p>
+        <div class="matrix-scroll"><table class="matrix-table"><caption>Prioridades sugeridas por combinação de impacto e urgência</caption><thead><tr><th scope="col">Impacto ↓ / Urgência →</th><th scope="col">Imediata</th><th scope="col">Alta</th><th scope="col">Normal</th><th scope="col">Baixa</th></tr></thead><tbody id="matrix-body"></tbody></table></div>
+        <div class="matrix-legend"><span><i class="legend-dot legend-p1"></i>P1 Crítica</span><span><i class="legend-dot legend-p2"></i>P2 Alta</span><span><i class="legend-dot legend-p3"></i>P3 Média</span><span><i class="legend-dot legend-p4"></i>P4 Baixa</span><span class="matrix-note">Valores de exemplo, personalizáveis e não oficiais.</span></div>
+      </section>
+
+      <footer class="footer"><span>pulse<span class="brand-dot">.</span> <span class="footer-muted">Simulador educativo de triagem</span></span><span>Funciona offline <i></i> Sem dependências <i></i> Sem armazenamento</span></footer>
+    </main>
+  </div>
+</body>
+</html>
